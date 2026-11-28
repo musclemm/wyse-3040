@@ -103,22 +103,6 @@ jobs:
           echo "=== Remaining ttyS0,115200n8 in target/linux/x86 ==="
           grep -rn "console=ttyS0,115200n8" target/linux/x86/ || echo "ttyS0 removed cleanly"
 
-    - name: Refine and save config
-      run: |
-          cd openwrt
-          ./scripts/diffconfig.sh > ../config.diff
-          cp .config ../config.full
-
-    - name: Upload refined config
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-          name: refined-config
-          path: |
-            config.diff
-            config.full
-          if-no-files-found: ignore
-
     - name: Compile the firmware
       id: compile
       run: |
